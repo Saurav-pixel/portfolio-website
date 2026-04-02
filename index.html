@@ -191,9 +191,85 @@ My goal is to bridge the gap between theoretical knowledge and real-world applic
         <h3>📊 Understanding Linear Regression (Simple Explanation)</h3>
         <p class="date">March 2026</p>
         <p>
-          Linear Regression is one of the simplest yet powerful machine learning algorithms. 
-          It helps in predicting continuous values by fitting a straight line through data points. 
-          In this post, I break it down in the easiest way possible.
+        </ul>
+
+        <h2>Objective Function</h2>
+        <p>
+            The goal of linear regression is to minimize the Mean Squared Error (MSE):
+        </p>
+
+        <p><strong>MSE = (1/n) Σ (y - ŷ)^2</strong></p>
+
+        <h2>Python Implementation</h2>
+        <p>
+            Below is a simple implementation of Linear Regression using Python and scikit-learn:
+        </p>
+
+        <code>
+import numpy as np
+from sklearn.linear_model import LinearRegression
+import matplotlib.pyplot as plt
+
+# Sample data
+X = np.array([[1], [2], [3], [4], [5]])
+y = np.array([2, 4, 5, 4, 5])
+
+# Create model
+model = LinearRegression()
+model.fit(X, y)
+
+# Predictions
+y_pred = model.predict(X)
+
+# Print coefficients
+print("Slope:", model.coef_)
+print("Intercept:", model.intercept_)
+
+# Plot
+plt.scatter(X, y)
+plt.plot(X, y_pred)
+plt.show()
+        </code>
+
+        <h2>From Scratch Implementation</h2>
+        <p>
+            Here's how you can implement Linear Regression from scratch using NumPy:
+        </p>
+
+        <code>
+import numpy as np
+
+# Data
+X = np.array([1, 2, 3, 4, 5])
+y = np.array([2, 4, 5, 4, 5])
+
+# Mean
+x_mean = np.mean(X)
+y_mean = np.mean(y)
+
+# Calculating slope (m)
+numerator = np.sum((X - x_mean) * (y - y_mean))
+denominator = np.sum((X - x_mean)**2)
+m = numerator / denominator
+
+# Calculating intercept (c)
+c = y_mean - m * x_mean
+
+print("Slope:", m)
+print("Intercept:", c)
+        </code>
+
+        <h2>Applications</h2>
+        <ul>
+            <li>Predicting house prices</li>
+            <li>Stock market analysis</li>
+            <li>Sales forecasting</li>
+            <li>Risk assessment</li>
+        </ul>
+
+        <h2>Conclusion</h2>
+        <p>
+            Linear Regression is a simple yet powerful tool. It forms the foundation for more complex machine learning algorithms and is widely used in real-world applications.
         </p>
       </div>
 
